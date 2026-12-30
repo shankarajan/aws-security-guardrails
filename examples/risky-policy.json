@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployAccess",
+      "Effect": "Allow",
+      "Action": ["s3:*", "iam:PassRole"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadLogs",
+      "Effect": "Allow",
+      "Action": "logs:GetLogEvents",
+      "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:app:*"
+    }
+  ]
+}
