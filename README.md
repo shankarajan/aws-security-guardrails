@@ -26,17 +26,9 @@ examples/risky-policy.json: 2 finding(s)
 
 ![Workflow from infrastructure code, through checks and service control policies, to AWS accounts](docs/architecture.svg)
 
-```mermaid
-flowchart LR
-    C[Policy change] --> K[IAM checker in CI]
-    K -- High finding --> F[Fix it]
-    K -- Pass --> D[Deploy]
-    D --> P{Service control policy}
-    P -- Denied --> B[Access denied]
-    P -- Not denied --> I{IAM policy allows it?}
-    I -- Yes --> R[Action runs]
-    I -- No --> B
-```
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Faws-security-guardrails%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Faws-security-guardrails%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+![What happens to a policy change and a request, as a flowchart](docs/workflow.svg)
 
 An SCP never grants access. It only limits what IAM policies in member accounts can allow.
 
@@ -151,7 +143,7 @@ The organization must have all features enabled and the SCP policy type turned o
 aws-security-guardrails/
 ├── .github/workflows/tests.yml  runs the tests on every change
 ├── aws/scp/                     five service control policies
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 ├── examples/risky-policy.json   try the checker on this
 ├── guardrail_check/
 │   ├── iam.py                   the rules
@@ -179,4 +171,4 @@ Issues and pull requests are welcome. Please leave out account IDs, credentials 
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by Amazon Web Services. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by Amazon Web Services. Diagrams were made with draw.io. Product names and icons belong to their owners.
